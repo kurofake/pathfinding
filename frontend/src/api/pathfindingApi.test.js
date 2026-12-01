@@ -47,8 +47,15 @@ describe('pathfindingApi', () => {
   });
 
   it('body không phải JSON vẫn có thông báo hợp lý', async () => {
+    mockFetch(() => Promise.resolve({ ok: false, status: 500, json: () => Promise.reject(new Error('x')) }));
+    await expect(solve({})).rejects.toThrow('Máy chủ trả về lỗi 500');
+  });
+
+  it('proxy trả 502 khi backend tắt thì báo không kết nối được', async () => {
     mockFetch(() => Promise.resolve({ ok: false, status: 502, json: () => Promise.reject(new Error('x')) }));
-    await expect(solve({})).rejects.toThrow('Máy chủ trả về lỗi 502');
+    const error = await solve({}).catch((e) => e);
+    expect(error.message).toBe('Không kết nối được tới backend. Hãy kiểm tra backend đã chạy chưa rồi thử lại.');
+    expect(error.status).toBe(502);
   });
 
   it('mất kết nối báo lỗi tiếng Việt', async () => {

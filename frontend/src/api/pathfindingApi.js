@@ -36,6 +36,14 @@ async function post(path, body, signal) {
   }
 
   if (!response.ok) {
+    // 502/503/504 không có body JSON nghĩa là proxy (Vite/nginx) không gọi được tới backend
+    if (!data && [502, 503, 504].includes(response.status)) {
+      throw new ApiError(
+        'Không kết nối được tới backend. Hãy kiểm tra backend đã chạy chưa rồi thử lại.',
+        [],
+        response.status,
+      );
+    }
     throw new ApiError(
       data?.message ?? `Máy chủ trả về lỗi ${response.status}`,
       Array.isArray(data?.errors) ? data.errors : [],
