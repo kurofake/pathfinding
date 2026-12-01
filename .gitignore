@@ -1,0 +1,28 @@
+# Java / Maven
+backend/target/
+*.class
+*.log
+backend/data/
+*.mv.db
+*.trace.db
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.local
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Môi trường
+.env
+.env.*
+
+# File của công cụ hỗ trợ
+CLAUDE.md
+.claude/
