@@ -166,9 +166,13 @@ code {
   min-width: 0;
 }
 
+.app__header > div {
+  min-width: 0;
+}
+
 @media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Trên màn nhỏ đưa lưới lên trước để thấy ngay kết quả */
@@ -303,6 +307,7 @@ fieldset.tool-group legend {
 
 .segmented__item {
   flex: 1 1 auto;
+  min-width: 0;
   position: relative;
 }
 
@@ -322,7 +327,6 @@ fieldset.tool-group legend {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
-  white-space: nowrap;
 }
 
 .segmented__item input:checked + span {
@@ -439,6 +443,7 @@ fieldset.tool-group legend {
 }
 
 .summary--empty {
+  display: block;
   color: var(--text-muted);
 }
 
